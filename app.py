@@ -1,11 +1,10 @@
 import streamlit as st
 import pandas as pd
 import plotly.express as px
-import time
 
 # --- PAGE CONFIG ---
 st.set_page_config(
-    page_title="IndiaGCC Hub | Single Source of Truth", 
+    page_title="India GCC Hub | Concept Demo",
     layout="wide",
     initial_sidebar_state="expanded"
 )
@@ -132,9 +131,9 @@ def load_mock_data():
     vendor_data = pd.DataFrame({
         "Vendor_Name": ["LegalEdge India", "SpaceMatrix RE", "TalentBridge", "PayrollSync", "GovConsult"],
         "Category": ["Legal & Compliance", "Real Estate", "Recruitment", "EOR/Payroll", "Advisory"],
-        "Verified_Projects": [45, 120, 300, 85, 30],
+        "Example_Projects": [45, 120, 300, 85, 30],
         "Avg_Rating": [4.8, 4.6, 4.9, 4.5, 4.7],
-        "Status": ["Verified Partner"] * 5
+        "Status": ["Unverified"] * 5
     })
     return gcc_data, vendor_data
 
@@ -143,24 +142,25 @@ gcc_df, vendor_df = load_mock_data()
 # --- SIDEBAR BRANDING & NAV ---
 with st.sidebar:
     st.markdown('<div class="sidebar-brand">INDIA <span>GCC</span> HUB</div>', unsafe_allow_html=True)
-    st.markdown('<div class="sidebar-sub">by Flexiple • Single Source of Truth</div>', unsafe_allow_html=True)
+    st.markdown('<div class="sidebar-sub">Concept demo</div>', unsafe_allow_html=True)
     
     st.markdown("---")
     navigation = st.radio(
         "Navigation",
-        ["Market Intelligence", "Vendor Matchmaker", "AI Strategy Copilot", "Subsidies & Policies", "Talent Matrix"],
+        ["Market Intelligence", "Vendor Matchmaker", "Strategy Copilot Demo", "Subsidies & Policies", "Talent Matrix"],
         label_visibility="collapsed"
     )
     
     st.markdown("---")
-    st.caption("v1.4.0 • Enterprise License Active")
+
+st.info("Concept demo using fictional GCC records, market figures, and vendor listings.")
 
 # --- APP ROUTING ---
 
 # ROUTE 1: MARKET INTELLIGENCE
 if "Market Intelligence" in navigation:
     st.markdown("## Market Intelligence")
-    st.markdown("Real-time stats and filters, India: **All India • All Sectors • 2026**")
+    st.markdown("Illustrative market snapshot for India using fixed sample figures.")
     
     kpi1, kpi2, kpi3, kpi4 = st.columns(4)
     
@@ -181,7 +181,7 @@ if "Market Intelligence" in navigation:
     col_left, col_right = st.columns([4, 6])
     
     with col_left:
-        st.markdown('<div class="custom-table-container"><div class="table-title">Geographic Distribution of GCCs</div>', unsafe_allow_html=True)
+        st.markdown('<div class="custom-table-container"><div class="table-title">Sample GCC Headcount by City</div>', unsafe_allow_html=True)
         
         fig_city = px.pie(
             gcc_df, 
@@ -202,7 +202,7 @@ if "Market Intelligence" in navigation:
         st.markdown('</div>', unsafe_allow_html=True)
         
     with col_right:
-        st.markdown('<div class="custom-table-container"><div class="table-title">Live GCC Registry</div>', unsafe_allow_html=True)
+        st.markdown('<div class="custom-table-container"><div class="table-title">Sample GCC Registry</div>', unsafe_allow_html=True)
         
         # Flattened HTML to prevent markdown parser from treating it as a code block
         table_html = "<table style='width:100%; border-collapse: collapse; text-align: left; color: #E2E8F0; font-size:14px;'>"
@@ -215,8 +215,8 @@ if "Market Intelligence" in navigation:
 
 # ROUTE 2: VENDOR MATCHMAKER
 elif "Vendor Matchmaker" in navigation:
-    st.markdown("## Verified Service Providers")
-    st.markdown("Mitigate search risk. Partner only with vetted local operators based on actual verified execution data.")
+    st.markdown("## Sample Service Providers")
+    st.markdown("Fictional vendors with sample project counts and ratings. Use the category filter to explore the directory.")
     
     col_filter, col_search = st.columns([1, 2])
     with col_filter:
@@ -230,54 +230,37 @@ elif "Vendor Matchmaker" in navigation:
     
     # Flattened HTML to prevent markdown parser from treating it as a code block
     v_table_html = "<table style='width:100%; border-collapse: collapse; text-align: left; color: #E2E8F0; font-size:14px;'>"
-    v_table_html += "<thead><tr style='border-bottom: 1px solid #1E293B; color: #94A3B8;'><th style='padding: 10px 0;'>Partner Name</th><th>Focus Category</th><th>Verified Deployments</th><th>Client Rating</th><th>Security Rating</th></tr></thead><tbody>"
+    v_table_html += "<thead><tr style='border-bottom: 1px solid #1E293B; color: #94A3B8;'><th style='padding: 10px 0;'>Partner Name</th><th>Focus Category</th><th>Sample Projects</th><th>Sample Rating</th><th>Verification Status</th></tr></thead><tbody>"
     for _, row in vendor_subset.iterrows():
-        v_table_html += f"<tr style='border-bottom: 1px solid #0F172A;'><td style='padding: 14px 0; font-weight: 700; color:#FFFFFF;'>{row['Vendor_Name']}</td><td><span class='badge badge-sector'>{row['Category']}</span></td><td style='font-family: monospace; font-weight: 600;'>{row['Verified_Projects']} setups</td><td style='color: #F59E0B; font-weight: 600;'>⭐ {row['Avg_Rating']} / 5.0</td><td><span class='badge badge-active'>{row['Status']}</span></td></tr>"
+        v_table_html += f"<tr style='border-bottom: 1px solid #0F172A;'><td style='padding: 14px 0; font-weight: 700; color:#FFFFFF;'>{row['Vendor_Name']}</td><td><span class='badge badge-sector'>{row['Category']}</span></td><td style='font-family: monospace; font-weight: 600;'>{row['Example_Projects']} setups</td><td style='color: #F59E0B; font-weight: 600;'>⭐ {row['Avg_Rating']} / 5.0</td><td>{row['Status']}</td></tr>"
     v_table_html += "</tbody></table>"
     
     st.markdown(v_table_html, unsafe_allow_html=True)
     st.markdown('</div>', unsafe_allow_html=True)
     
     st.markdown("<br>", unsafe_allow_html=True)
-    st.button("Request Secure RFIs from Selected Partners")
+    st.button("Request information", disabled=True, help="Vendor requests are unavailable in this demo.")
 
-# ROUTE 3: AI CO-PILOT
-elif "AI Strategy Copilot" in navigation:
-    st.markdown("## AI Feasibility Engine & Strategy Copilot")
-    st.markdown("Access answers regarding state policies, talent hubs, compliance processes, and operating costs.")
-    
-    if "messages" not in st.session_state:
-        st.session_state.messages = []
+# ROUTE 3: STRATEGY COPILOT DEMO
+elif "Strategy Copilot Demo" in navigation:
+    st.markdown("## Strategy Copilot Demo")
+    st.markdown("This scripted example previews a Copilot interaction. The response is prewritten.")
 
-    for msg in st.session_state.messages:
-        role_label = "👤 You" if msg["role"] == "user" else "🤖 Strategy Copilot"
-        bg_color = "#0F172A" if msg["role"] == "user" else "#1E293B"
-        st.markdown(f"""
-        <div style="background: {bg_color}; padding: 15px; border-radius: 8px; margin-bottom: 12px; border: 1px solid #334155;">
-            <div style="font-weight: 700; font-size: 13px; color: #94A3B8; margin-bottom: 5px;">{role_label}</div>
-            <div style="font-size: 14px; line-height: 1.6; color: #F1F5F9;">{msg['content']}</div>
-        </div>
-        """, unsafe_allow_html=True)
+    if st.button("Show example conversation"):
+        with st.chat_message("user"):
+            st.write("What should I compare when choosing a city for a GCC?")
+        with st.chat_message("assistant"):
+            st.write("Compare the availability of relevant roles, office costs, and eligibility for local incentives.")
 
-    if prompt := st.chat_input("Ask a question about setting up (e.g., 'What are Telangana's SGST reimbursement details?')"):
-        # Append User Message
-        st.session_state.messages.append({"role": "user", "content": prompt})
-        
-        # Append Mock Bot Response
-        mock_reply = f"Here is the relevant data regarding your query on **'{prompt}'**:\n\n1. **Talent & Cost Arbitrage:** Hyderabad offers a 10-15% cost advantage on premium commercial real estate compared to Bangalore.\n2. **Compliance & Subsidies:** Ensure you review the state's IT/ITES policy for 2024-2029 for applicable SGST subsidies and power tariff exemptions.\n\n*Recommendation:* Review our Subsidies database or connect with one of our verified Legal Partners."
-        st.session_state.messages.append({"role": "assistant", "content": mock_reply})
-        
-        # Rerun to display conversation
-        st.rerun()
 
 # ROUTE 4: SUBSIDIES & POLICIES
 elif "Subsidies & Policies" in navigation:
-    st.markdown("## Subsidies & Policies Database")
-    st.markdown("Compare state-level IT/ITES policies, SEZ benefits, and tax reimbursements.")
-    st.info("Policy comparison matrix will be integrated in the next module update.")
+    st.markdown("## Subsidies & Policies")
+    st.markdown("Planned comparison of state policies, SEZ benefits, and tax reimbursements.")
+    st.info("Policy comparison is unavailable in this demo.")
 
 # ROUTE 5: TALENT MATRIX
 elif "Talent Matrix" in navigation:
     st.markdown("## Talent Matrix & Benchmarking")
-    st.markdown("Real-time compensation data and talent pool availability by city.")
-    st.info("Talent analytics dashboard will be integrated in the next module update.")
+    st.markdown("Planned views for compensation and talent pool availability by city.")
+    st.info("Talent analytics are unavailable in this demo.")
