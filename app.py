@@ -1,3 +1,5 @@
+from pathlib import Path
+
 import streamlit as st
 import pandas as pd
 import plotly.express as px
@@ -112,18 +114,53 @@ with st.sidebar:
     st.markdown("---")
     navigation = st.radio(
         "Navigation",
-        ["Market Intelligence", "Vendor Matchmaker", "Strategy Copilot Demo", "Subsidies & Policies", "Talent Matrix"],
+        ["City Shortlist", "Market Intelligence", "Vendor Matchmaker", "Strategy Copilot Demo", "Subsidies & Policies", "Talent Matrix"],
         label_visibility="collapsed"
     )
     
     st.markdown("---")
 
-st.info("Concept demo using fictional GCC records, market figures, and vendor listings.")
+if navigation != "City Shortlist":
+    st.info("Concept demo using fictional GCC records, market figures, and vendor listings.")
 
 # --- APP ROUTING ---
 
-# ROUTE 1: MARKET INTELLIGENCE
-if "Market Intelligence" in navigation:
+if navigation == "City Shortlist":
+    st.title("Compare airport access for GCC locations")
+    st.write("Shortlist up to five cities and compare access to airports with scheduled service.")
+    access = pd.read_csv(
+        Path(__file__).parent / "data" / "city-access.csv", keep_default_na=False
+    )
+    cities = st.multiselect(
+        "Cities to compare",
+        access["City"].tolist(),
+        default=["Bengaluru", "Hyderabad", "Pune"],
+        max_selections=5,
+    )
+    if cities:
+        shortlist = access.set_index("City").loc[cities].reset_index()
+        st.dataframe(shortlist.iloc[:, :6], hide_index=True, width="stretch")
+        st.download_button(
+            "Download comparison CSV",
+            data=shortlist.to_csv(index=False),
+            file_name="gcc-city-airport-access.csv",
+            mime="text/csv",
+        )
+    else:
+        st.info("Select a city to see airport access.")
+    st.caption(
+        "Distances are straight-line estimates from city reference points. Airport counts include "
+        "Indian medium and large airports with scheduled service and an IATA code within 100 km. "
+        "Use road travel times, route frequency, and other site criteria for a full comparison."
+    )
+    source = access.iloc[0]
+    st.markdown(
+        f"Sources: [OurAirports ({source['Airport source snapshot']})]({source['Airport source URL']})"
+        f" · [Natural Earth ({source['City center source snapshot']})]({source['City center source URL']})"
+    )
+
+# MARKET INTELLIGENCE
+elif "Market Intelligence" in navigation:
     st.markdown("## Market Intelligence")
     st.markdown("Metrics, chart, and registry summarize the same fictional GCC records.")
     
