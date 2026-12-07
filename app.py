@@ -41,41 +41,6 @@ st.markdown("""
         margin-bottom: 25px;
     }
     
-    /* Metrics KPI Card */
-    .kpi-card {
-        background: #0F172A;
-        border: 1px solid #1E293B;
-        border-radius: 12px;
-        padding: 20px;
-        transition: transform 0.2s, border-color 0.2s;
-    }
-    .kpi-card:hover {
-        border-color: #38BDF8;
-        transform: translateY(-2px);
-    }
-    .kpi-title {
-        font-size: 13px;
-        color: #94A3B8;
-        font-weight: 500;
-        text-transform: uppercase;
-        letter-spacing: 0.5px;
-    }
-    .kpi-value {
-        font-size: 32px;
-        font-weight: 800;
-        color: #FFFFFF;
-        margin: 5px 0;
-    }
-    .kpi-trend {
-        font-size: 12px;
-        font-weight: 600;
-        display: flex;
-        align-items: center;
-        gap: 4px;
-    }
-    .kpi-trend.up { color: #10B981; }
-    .kpi-trend.down { color: #EF4444; }
-    
     /* Custom Grids and Table styling */
     .custom-table-container {
         background: #0F172A;
@@ -160,21 +125,13 @@ st.info("Concept demo using fictional GCC records, market figures, and vendor li
 # ROUTE 1: MARKET INTELLIGENCE
 if "Market Intelligence" in navigation:
     st.markdown("## Market Intelligence")
-    st.markdown("Illustrative market snapshot for India using fixed sample figures.")
+    st.markdown("Metrics, chart, and registry summarize the same fictional GCC records.")
     
-    kpi1, kpi2, kpi3, kpi4 = st.columns(4)
-    
-    with kpi1:
-        st.markdown('<div class="kpi-card"><div class="kpi-title">Tracked GCCs</div><div class="kpi-value">2,045</div><div class="kpi-trend up">▲ +12% YoY</div></div>', unsafe_allow_html=True)
-        
-    with kpi2:
-        st.markdown('<div class="kpi-card"><div class="kpi-title">Est. Tech Talent</div><div class="kpi-value">1.5M</div><div class="kpi-trend up">▲ +8% YoY</div></div>', unsafe_allow_html=True)
-        
-    with kpi3:
-        st.markdown('<div class="kpi-card"><div class="kpi-title">Leading Growth City</div><div class="kpi-value">Hyderabad</div><div class="kpi-trend up">18.4% share</div></div>', unsafe_allow_html=True)
-        
-    with kpi4:
-        st.markdown('<div class="kpi-card"><div class="kpi-title">Avg. Rent (Blr)</div><div class="kpi-value">₹85/sq.ft.</div><div class="kpi-trend up">▲ +5%</div></div>', unsafe_allow_html=True)
+    records, headcount, cities, sectors = st.columns(4)
+    records.metric("Sample GCC records", len(gcc_df))
+    headcount.metric("Sample headcount", f"{gcc_df['Headcount'].sum():,}")
+    cities.metric("Cities in sample", gcc_df["City"].nunique())
+    sectors.metric("Sectors in sample", gcc_df["Sector"].nunique())
 
     st.markdown("<br>", unsafe_allow_html=True)
 
@@ -198,7 +155,7 @@ if "Market Intelligence" in navigation:
             margin=dict(t=0, b=0, l=0, r=0),
             height=260
         )
-        st.plotly_chart(fig_city, use_container_width=True, config={'displayModeBar': False})
+        st.plotly_chart(fig_city, width="stretch", config={'displayModeBar': False})
         st.markdown('</div>', unsafe_allow_html=True)
         
     with col_right:
@@ -206,7 +163,7 @@ if "Market Intelligence" in navigation:
         
         # Flattened HTML to prevent markdown parser from treating it as a code block
         table_html = "<table style='width:100%; border-collapse: collapse; text-align: left; color: #E2E8F0; font-size:14px;'>"
-        table_html += "<thead><tr style='border-bottom: 1px solid #1E293B; color: #94A3B8;'><th style='padding: 10px 0;'>Company</th><th>Sector</th><th>HQ Location</th><th>Est. Headcount</th><th>Status</th></tr></thead><tbody>"
+        table_html += "<thead><tr style='border-bottom: 1px solid #1E293B; color: #94A3B8;'><th style='padding: 10px 0;'>Company</th><th>Sector</th><th>GCC City</th><th>Est. Headcount</th><th>Status</th></tr></thead><tbody>"
         for _, row in gcc_df.iterrows():
             table_html += f"<tr style='border-bottom: 1px solid #0F172A;'><td style='padding: 12px 0; font-weight: 600;'>{row['Company']}</td><td><span class='badge badge-sector'>{row['Sector']}</span></td><td>{row['City']}</td><td style='font-family: monospace;'>{row['Headcount']:,}</td><td><span class='badge badge-active'>{row['Status']}</span></td></tr>"
         table_html += "</tbody></table></div>"
